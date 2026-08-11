@@ -197,7 +197,7 @@ export default function Requisites() {
 
 
              <a
-              href="https://introscop.md/uploads/docs/Nota explicativa la situatia financiara 2024.pdf"
+              href="https://introscop.md/uploads/docs/Nota explicativa la situatia financiara 2025.pdf"
               download
               target="_blank"
               rel="noreferrer"
@@ -207,13 +207,13 @@ export default function Requisites() {
               <div className={s.documents__item_wrap}>
                 <img src={document} alt="document-icon" />
                 <p className={s.documents__name}>
-                Nota explicativa 2024
+                Nota explicativa 2025
                 </p>
               </div>
             </a>
             
             <a
-              href="https://introscop.md/uploads/docs/Raport audit_INTROSCOP_2024.pdf"
+              href="https://introscop.md/uploads/docs/Raport audit 2025.pdf"
               download
               target="_blank"
               rel="noreferrer"
@@ -223,13 +223,13 @@ export default function Requisites() {
               <div className={s.documents__item_wrap}>
                 <img src={document} alt="document-icon" />
                 <p className={s.documents__name}>
-                Raport audit 2024
+                Raport audit 2025
                 </p>
               </div>
             </a>
 
             <a
-              href="https://introscop.md/uploads/docs/Raportul conducerii 2024.pdf"
+              href="https://introscop.md/uploads/docs/Raportul conducerii 2025.pdf"
               download
               target="_blank"
               rel="noreferrer"
@@ -239,13 +239,13 @@ export default function Requisites() {
               <div className={s.documents__item_wrap}>
                 <img src={document} alt="document-icon" />
                 <p className={s.documents__name}>
-                Raportul Conducerii 2024
+                Raportul Conducerii 2025
                 </p>
               </div>
             </a>
 
             <a
-              href="https://introscop.md/uploads/docs/Situații financiare 2024.pdf"
+              href="https://introscop.md/uploads/docs/Situatii financiare 2025.pdf"
               download
               target="_blank"
               rel="noreferrer"
@@ -255,7 +255,7 @@ export default function Requisites() {
               <div className={s.documents__item_wrap}>
                 <img src={document} alt="document-icon" />
                 <p className={s.documents__name}>
-                Situatiile financiare 2024
+                Situatiile financiare 2025
                 </p>
               </div>
             </a>

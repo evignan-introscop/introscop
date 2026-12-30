@@ -15,7 +15,7 @@ export default function Home() {
     <section className={s.home}>
       <Hero/>
       <Flexibility/>
-      <RequestForm />
+      {false && <RequestForm />}
       <Accessibility/>
       <Details/>
       <Reserve/>

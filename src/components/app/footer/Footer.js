@@ -94,6 +94,14 @@ export default function Footer() {
           </div>
         </div>
       </div>
+    <div className={s.footer__privacy}>
+  <NavLink
+    to="/terms?pagina=confidentialitate"
+    onClick={() => scroll.scrollToTop()}
+  >
+    Politica de confidențialitate
+  </NavLink>
+</div>
     </footer>
   );
 }

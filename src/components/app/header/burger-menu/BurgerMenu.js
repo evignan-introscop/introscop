@@ -34,7 +34,7 @@ export default function BurgerMenu({ active, setActive, toggleMenu }) {
         rel="noreferrer">
             <img src={viber} alt="viber introscop" />
           </a>
-          <a href="https://wa.me/+37360202320?text=I'm%20interested%20in%20your%20car%20for%20sale" target="_blank" rel="noreferrer">
+          <a href="https://wa.me/37360202320" target="_blank" rel="noreferrer">
             <img src={wa} alt="whatsapp introscop" />
           </a>
           <a href="https://www.messenger.com/t/217125445358820/?messaging_source=source%3Apages%3Amessage_shortlink" target="_blank" rel="noreferrer">

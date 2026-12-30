@@ -1,231 +1,195 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import s from "./Terms.module.scss";
 
-export default function terms() {
+// Proiect pentru verificare internă. Confirmați practicile reale înainte de publicare.
+// Păstrați adresa /terms pentru condiții. În Footer.js, linkul de confidențialitate
+// trebuie să trimită la /terms?pagina=confidentialitate.
+const PRIVACY_URL = "/terms?pagina=confidentialitate";
+
+export default function Terms() {
+  const { search } = useLocation();
+  const privacy = new URLSearchParams(search).get("pagina") === "confidentialitate";
+  const title = privacy ? "Politica de confidențialitate" : "Termeni și condiții de utilizare";
+  const heading = React.useRef(null);
+
+  React.useEffect(() => {
+    const originalTitle = document.title;
+    document.title = title + " | INTROSCOP";
+    window.scrollTo(0, 0);
+    if (heading.current) {
+      heading.current.focus({ preventScroll: true });
+    }
+    return () => {
+      document.title = originalTitle;
+    };
+  }, [title]);
+
   return (
-    <div className={s.terms}
-      data-aos="fade-up" 
-      smooth="true"
-      id="request-form"
-    >
+    <div className={s.terms} lang="ro" data-aos="fade-up" style={{ overflowWrap: "anywhere" }}>
       <div className={s.container}>
         <div className={s.inner}>
-          <h1 className={s.title}>Termeni și condiții</h1>
-          <div className={s.text}>
-            În acest document sunt stabiliți termenii și condițiile de utilizare
-            a site-ului <a className={s.linking} href="http://introscop.md">
-              www.introscop.md
-            </a>
-            .
-            <br />
-            <br />
-            Acest site este deținut și administrat de
-            <span className={s.text__mark}> „INTROSCOP” SA.</span>
-          </div>
-
-          <h2 className={s.subTitle}>POLITICA DE CONFIDENȚIALITATE</h2>
-          <div className={s.text}>
-            Datele personale sunt informații care sunt asociate cu Dvs. ca
-            persoană și ne permit să vă identificăm. Acestea sunt utilizate
-            numai în scopul desfășurării activității noastre în relație cu Dvs.
-            <br />
-            <br />
-            Datele cu caracter personal le primim direct de la Dvs. atunci când
-            efectuați următoarele acțiuni:
-            <br />
-            <br />
-            <ul className={s.list__text}>
-              <li>
-                când solicitați oferta (informații de contact sub forma unui
-                număr de telefon și a numelui)
-              </li>
-              <li>
-                când solicitați rezervarea unui spațiu (informații de contact
-                sub forma unui număr de telefon, e-mail și a numelui)
-              </li>
-              <li>
-                când candidați la unul dintre posturile vacante (informații de
-                contact sub forma unui număr de telefon, e-mail și a numelui)
-              </li>
-            </ul>
-            <br />
-            <div className={s.text}>
-              Site-ul
-              <a className={s.linking} href="http://introscop.md"> www.introscop.md </a>
-              colectează datele cu caracter personal, obținute cu acordul
-              voluntar al utilizatorilor, având în vedere următoarele scopuri:
-            </div>
-            <br />
-            <ul className={s.list__text}>
-              <li>contactarea utilizatorilor, la cererea voluntară</li>
-              <li>
-                transmiterea periodică a newsletterelor sau altor informații în
-                format electronic
-              </li>
-              <li>scopuri statistice</li>
-            </ul>
-          </div>
-
-          <h2 className={s.subTitle}>LICENȚĂ</h2>
-          <div className={s.text}>
-            <span className={s.text__mark}> „INTROSCOP” SA </span> 
-            deține
-            drepturile de proprietate intelectuală pentru tot materialul plasat
-            pe <a className={s.linking} href="http://introscop.md">
-              www.introscop.md
-            </a>
-          </div>
-
-          <div className={s.text}>
-            Toate drepturile de proprietate intelectuală sunt rezervate. Puteți
-            solicita acest lucru de la
-            <span className={s.text__mark}> „INTROSCOP” SA</span> 
-            pentru uz
-            personal, sub rezerva restricțiilor stabilite în acești termeni și
-            condiții.
-            <br />
-            <br />
-            Este interzis:
-            <ul className={s.list__text_minus}>
-              <li>- Republicarea informației INSTROSCOP</li>
-              <li>
-                - Vânzarea, închirierea sau sublicențierea materialului
-                INSTROSCOP
-              </li>
-              <li>
-                - Reproducerea, dublarea sau copierea materialului INSTROSCOP
-              </li>
-              <li>- Redistribuirea conținutului INSTROSCOP</li>
-            </ul>
-          </div>
-
-          <h2 className={s.subTitle}>COOKIE-URI</h2>
-          <div className={s.text}>
-            <span className={s.text__mark}>
-              Acest website folosește cookie-uri
-            </span>
-            pentru a furniza vizitatorilor o experiență mult mai bună de
-            navigare și servicii adaptate nevoilor și interesului fiecăruia.
-            <br />
-            <br />
-            În ceea ce numim "web 2.0", "cookie"-urile joacă un rol important în
-            facilitarea accesului și livrării multiplelor servicii de care
-            utilizatorul beneficiază pe internet, precum:Personalizarea anumitor
-            setări - limba în care este vizualizat un site, moneda în care se
-            exprimă anumite prețuri sau tarife, păstrarea opțiunilor pentru
-            diverse produse (măsuri, alte detalii etc) în coșul de cumpărături
-            (și memorarea acestor opțiuni) - generându-se astfel flexibilitatea
-            "coșului de cumpăraturi" (accesarea preferințelor vechi prin
-            accesarea butonului „înainte" și „înapoi");
-          </div>
-          <div className={s.text}>
-            <ul className={s.list__text}>
-              <li>
-                Cookie-urile oferă deținătorilor de site-uri un feedback valoros
-                asupra modului cum sunt folosite site-urile lor de către
-                utilizatori, astfel încât să le poată face mai eficiente și mai
-                accesibile pentru aceștia;
-              </li>
-              <li>
-                Permit aplicațiilor multimedia sau de un tip diferit de pe alte
-                site-uri să fie incluse într-un anumit site pentru a crea o
-                experiență de navigare mai valoroasă, mai utilă și mai plăcută;
-              </li>
-              <li>Îmbunătățesc eficiența publicității online.</li>
-            </ul>
-          </div>
-          <h2 className={s.subTitle}>HYPERLINK LA CONȚINUTUL NOSTRU</h2>
-          <div className={s.text}>
-            Următoarele organizații se pot conecta la site-ul nostru fără
-            aprobare prealabilă în scris:
-            <ul className={s.list__text_minus}>
-              <li>- Agentii guvernamentale;</li>
-              <li>- Motoare de căutare;</li>
-              <li>- Organizații de știri;</li>
-              <li>
-                - Distribuitorii de directoare online pot face link-uri către
-                site-ul nostru în același mod în care fac hyperlink către
-                site-urile altor companii listate;
-              </li>
-              <li>
-                - Afaceri acreditate la nivelul întregului sistem, cu excepția
-                organizațiilor non-profit, centrelor comerciale de caritate și a
-                grupurilor de strângere de fonduri de caritate, care nu pot face
-                linkuri către site-ul nostru Web.
-              </li>
-            </ul>
-          </div>
-          <br />
-          <div className={s.text}>
-            Aceste organizații pot face linkuri către pagina noastră de pornire,
-            către publicații sau către alte informații de pe site-ul web, atâta
-            timp cât linkul: (a) nu este în niciun fel înșelător; (b) nu implică
-            în mod fals sponsorizarea, aprobarea sau aprobarea părții care face
-            legătura și a produselor și/sau serviciilor acesteia; și (c) se
-            încadrează în contextul site-ului părții care face legătura.
-            <br />
-            <br />
-            Putem lua în considerare și aproba alte solicitări de linkuri de la
-            următoarele tipuri de organizații:
-            <ul className={s.list__text_minus}>
-              <li>
-                - surse de informații cunoscute pentru consumatori și/sau
-                afaceri;
-              </li>
-              <li>- site-urile comunității dot.com;</li>
-              <li>
-                - asociații sau alte grupuri care reprezintă organizații de
-                caritate;
-              </li>
-              <li>- distribuitori de directoare online;</li>
-              <li>- portaluri de internet;</li>
-              <li>- firme de contabilitate, avocatura si consultanta;</li>
-              <li>- instituții de învățământ și asociații comerciale.</li>
-            </ul>
-            Vom aproba solicitările de link-uri de la aceste organizații dacă
-            decidem că: (a) linkul nu ne-ar face să ne arătăm nefavorabil pentru
-            noi înșine sau pentru afacerile noastre acreditate; (b) organizația
-            nu are înregistrări negative cu noi; (c) beneficiul pentru noi de
-            vizibilitatea hyperlink-ului compensează absența
-            <span className={s.text__mark}> „INTROSCOP” SA</span>; 
-            și (d)
-            legătura se află în contextul informațiilor generale despre resurse.
-            <br />
-            <br /> Dacă sunteți una dintre organizațiile enumerate în paragraful
-            2 și sunteți interesat să faceți un link către site-ul nostru,
-            trebuie să ne informați trimițând un e-mail către
-            <span className={s.text__mark}> „INTROSCOP” SA</span>.
-             Vă rugăm
-            să includeți numele dvs., numele organizației dvs., informațiile de
-            contact, precum și adresa URL a site-ului dvs., o listă a oricăror
-            adrese URL de la care intenționați să creați un link către site-ul
-            nostru și o listă a adreselor URL de pe site-ul nostru la care
-            doriți să le trimiteți legătură.
-            <br />
-            <br />
-            Organizațiile aprobate pot face hyperlink către site-ul nostru web
-            după cum urmează:
-            <ul className={s.list__text_minus}>
-              <li>- Prin utilizarea numelui nostru corporativ; sau</li>
-              <li>
-                - Prin utilizarea locatorului uniform de resurse la care este
-                legat; sau
-              </li>
-              <li>
-                - Prin folosirea oricărei alte descrieri a site-ului nostru la
-                care este legată, aceasta are sens în contextul și formatul
-                conținutului de pe site-ul părții care face legătura.
-              </li>
-            </ul>
-            <br />
-            <br />
-            Nicio utilizare a siglei
-            <span className={s.text__mark}> „INTROSCOP” SA</span> sau a altor
-            lucrări nu va fi permisă pentru conectare în absența unui acord de
-            licență a mărcii comerciale.
-          </div>
+          <h1 ref={heading} className={s.title} tabIndex={-1}>
+            {title}
+          </h1>
+          {privacy ? <PrivacyPolicy /> : <SiteTerms />}
         </div>
       </div>
     </div>
+  );
+}
+
+function PrivacyPolicy() {
+  return (
+    <>
+      <p className={s.text}>
+        <strong>„INTROSCOP” S.A.</strong> este operatorul datelor cu caracter personal prelucrate când vizitați introscop.md sau ne contactați. Ne puteți scrie la <a className={s.linking} href="mailto:privacy@introscop.md">privacy@introscop.md</a> sau prin poștă, pe str. Meșterul Manole 20, mun. Chișinău, Republica Moldova. Ne puteți suna la <a className={s.linking} href="tel:+37360202320">+373 60 20 23 20</a>.
+      </p>
+      <p className={s.text}>
+        Puteți vizita site-ul fără să ne comunicați numele sau datele de contact. Dacă doriți un răspuns, avem nevoie de detaliile solicitării și de o modalitate de a vă contacta.
+      </p>
+
+      <h2 className={s.subTitle}>Ce date folosim și de ce</h2>
+      <p className={s.text}>
+        <strong>Vizitarea site-ului.</strong> Serverul înregistrează adresa IP, data și ora accesării, precum și pagina sau fișierul solicitat. Poate înregistra și tipul browserului și pagina de proveniență. Avem un interes legitim să asigurăm funcționarea și securitatea site-ului și să îi îmbunătățim conținutul.
+      </p>
+      <p className={s.text}>
+        Folosim statisticile generale exclusiv pentru evaluarea și îmbunătățirea site-ului. Nu folosim datele de trafic pentru profilare individuală sau publicitate personalizată.
+      </p>
+      <p className={s.text}>
+        <strong>Oferte de închiriere.</strong> Dacă solicitați o ofertă în nume propriu, folosim numele, datele de contact și cerințele privind spațiul pentru a pregăti oferta. Acesta este un demers pe care îl facem la cererea dumneavoastră înainte de încheierea contractului.
+      </p>
+      <p className={s.text}>
+        <strong>Alte întrebări.</strong> Dacă cereți informații generale sau reprezentați o organizație, folosim mesajul, datele de contact și, după caz, numele organizației. Interesul nostru legitim este să răspundem și să gestionăm corespondența.
+      </p>
+      <p className={s.text}>
+        <strong>Cererile privind datele personale.</strong> Legea nr. 195/2024 privind protecția datelor cu caracter personal ne obligă să examinăm cererea. Folosim doar datele necesare pentru a vă identifica, a găsi informațiile vizate și a vă răspunde.
+      </p>
+
+      <h2 className={s.subTitle}>Cât timp păstrăm datele</h2>
+      <p className={s.text}>
+        <strong>Jurnalele de acces și de securitate.</strong> Furnizorul de găzduire le păstrează în Republica Moldova și le șterge automat după <strong>180 de zile</strong> de la generare.
+      </p>
+      <p className={s.text}>
+        <strong>Întrebările generale.</strong> Păstrăm mesajele pentru clarificări <strong>cel mult 6 luni</strong> de la ultimul nostru răspuns.
+      </p>
+      <p className={s.text}>
+        <strong>Solicitările de ofertă. </strong>Păstrăm datele pe durata negocierilor și a valabilității ofertei. Dacă încheiem un contract, datele necesare executării acestuia intră în dosarul contractual.
+      </p>
+      <p className={s.text}>
+        <strong>Exercitarea drepturilor. </strong>Păstrăm informațiile necesare până la soluționarea cererii și, în caz de contestație, până la soluționarea definitivă a acesteia.
+      </p>
+      <p className={s.text}>
+        Datele pentru care legea impune o perioadă mai lungă de păstrare sunt păstrate pe durata obligatorie aplicabilă. Datele șterse din sistemele curente pot rămâne temporar în copiile de rezervă, până la înlocuirea acestora.
+      </p>
+
+      <h2 className={s.subTitle}>Cine are acces la date și cum le protejăm</h2>
+      <p className={s.text}>
+        Personalul autorizat și furnizorii de găzduire, asistență tehnică și comunicații au acces doar la datele necesare activității lor. Transmitem date autorităților când legea ne obligă.
+      </p>
+      <p className={s.text}>
+        Conexiunea la site este criptată prin HTTPS. Furnizorul de găzduire restricționează accesul la servere și păstrează copii de rezervă pentru restaurarea datelor.
+      </p>
+
+      <h2 className={s.subTitle}>Cookie-uri și linkuri externe</h2>
+      <p className={s.text}>
+        Statisticile generale se bazează pe jurnalele serverului și nu necesită cookie-uri. În setările browserului puteți verifica, bloca sau șterge cookie-urile.
+      </p>
+      <p className={s.text}>
+        Când urmați un link către o hartă, o rețea socială sau o aplicație de mesagerie, furnizorul poate primi adresa IP și date despre dispozitiv. Mesajelor trimise prin acel serviciu li se aplică politica de confidențialitate a furnizorului.
+      </p>
+
+      <h2 className={s.subTitle}>Dreptul la opoziție</h2>
+      <p className={s.text}>
+        <strong>Vă puteți opune oricând</strong>, din motive legate de situația dumneavoastră, prelucrării datelor pe baza interesului nostru legitim, inclusiv în scopuri statistice. Pentru marketing direct vă puteți opune fără justificare. Ne puteți scrie la <a className={s.linking} href="mailto:privacy@introscop.md">privacy@introscop.md</a>.
+      </p>
+
+      <h2 className={s.subTitle}>Celelalte drepturi</h2>
+      <p className={s.text}>
+        În condițiile legii, puteți cere acces la date și o copie a acestora, corectarea sau ștergerea datelor, restricționarea prelucrării ori portabilitatea datelor.
+      </p>
+      <p className={s.text}>
+        Aveți dreptul, în condițiile legii, să nu fiți supus unei decizii bazate exclusiv pe prelucrare automată, inclusiv pe crearea de profiluri, dacă decizia produce efecte juridice sau vă afectează în mod similar într-o măsură semnificativă.
+      </p>
+      <p className={s.text}>
+        Când prelucrarea se bazează pe consimțământ, îl puteți retrage oricând, inclusiv prin e-mail. Retragerea nu afectează legalitatea prelucrării anterioare.
+      </p>
+
+      <h2 className={s.subTitle}>Cum ne trimiteți o cerere</h2>
+      <p className={s.text}>
+        Scrieți-ne la <a className={s.linking} href="mailto:privacy@introscop.md">privacy@introscop.md</a> sau prin poștă la sediul societății. Spuneți-ne ce solicitați și cum vă putem răspunde. Dacă avem îndoieli întemeiate privind identitatea dumneavoastră, vă putem cere doar informațiile suplimentare necesare pentru a o confirma.
+      </p>
+      <p className={s.text}>
+        În mod obișnuit, răspunsul este gratuit. Vă comunicăm măsurile luate fără întârzieri nejustificate, în <strong>cel mult o lună</strong> de la primire. Dacă nu dăm curs cererii, vă explicăm în același termen motivele și căile de contestare.
+      </p>
+      <p className={s.text}>
+        În funcție de complexitatea și numărul cererilor, putem prelungi termenul cu <strong>cel mult două luni</strong>. Vă anunțăm în prima lună de la primirea cererii și vă explicăm motivele.
+      </p>
+
+      <h2 className={s.subTitle}>Dreptul de a depune o plângere</h2>
+      <p className={s.text}>
+        Dacă apreciați că v-am încălcat drepturile, puteți depune o plângere la Centrul Național pentru Protecția Datelor cu Caracter Personal. Vă puteți adresa și instanței de judecată.
+      </p>
+
+      <p className={s.text}>
+        <Link className={s.linking} to="/terms">Termeni și condiții de utilizare</Link>
+      </p>
+    </>
+  );
+}
+
+function SiteTerms() {
+  return (
+    <>
+      <p className={s.text}>
+        Societatea pe Acțiuni „INTROSCOP” administrează site-ul introscop.md. Aici găsiți informații despre spațiile industriale oferite spre închiriere, datele fiscale și bancare ale societății și documentele pe care aceasta le publică.
+      </p>
+      <p className={s.text}>
+        <strong>Sediul societății.</strong> Str. Meșterul Manole 20, sectorul Ciocana, mun. Chișinău, Republica Moldova.
+      </p>
+      <p className={s.text}>
+        <span style={{ whiteSpace: "nowrap" }}><strong>IDNO</strong> 1003600008563</span>{"      "}<span style={{ whiteSpace: "nowrap" }}><strong>Cod TVA</strong> 0400003</span>
+      </p>
+
+      <h2 className={s.subTitle}>Cum solicitați o ofertă de închiriere</h2>
+      <p className={s.text}>
+        Pentru a afla ce spații sunt disponibile, ce suprafețe și dotări au sau pentru a solicita o ofertă, sunați la <a className={s.linking} href="tel:+37360202320">+373 60 20 23 20</a>.
+      </p>
+      <p className={s.text}>
+        Solicitarea unei oferte nu implică rezervarea spațiului. Prețul și celelalte condiții ale închirierii se stabilesc prin contract.
+      </p>
+
+      <h2 className={s.subTitle}>Utilizarea materialelor de pe site</h2>
+      <p className={s.text}>
+        Drepturile asupra textelor, fotografiilor, siglelor și celorlalte materiale de pe site aparțin societății „INTROSCOP” S.A. sau altor titulari de drepturi.
+      </p>
+      <p className={s.text}>
+        Puteți folosi materialele în limitele permise de lege sau de licența aplicabilă. Pentru reproducere, republicare, distribuire sau utilizare comercială în afara acestor limite, obțineți în prealabil acordul titularului drepturilor.
+      </p>
+      <p className={s.text}>
+        Pentru a solicita acordul societății, ne puteți suna la numărul de mai sus. Indicați materialul pe care doriți să îl folosiți și în ce scop.
+      </p>
+
+      <h2 className={s.subTitle}>Linkuri către introscop.md</h2>
+      <p className={s.text}>
+        Puteți publica linkuri către paginile publice ale site-ului fără aprobare prealabilă. Indicați corect destinația linkului și evitați formulările care ar sugera în mod fals că „INTROSCOP” S.A. vă recomandă, vă sponsorizează sau este partenerul dumneavoastră.
+      </p>
+      <p className={s.text}>
+        Publicarea unui link nu vă acordă, prin ea însăși, dreptul de a folosi sigla societății sau de a copia conținutul paginii.
+      </p>
+
+      <h2 className={s.subTitle}>Servicii externe</h2>
+      <p className={s.text}>
+        Unele linkuri deschid hărți, rețele sociale sau aplicații de mesagerie. Când accesați un astfel de serviciu, se aplică și condițiile furnizorului respectiv.
+      </p>
+
+      <h2 className={s.subTitle}>Informații pentru consumatori</h2>
+      <p className={s.text}>
+        Puteți contacta Inspectoratul de Stat pentru Supravegherea Produselor Nealimentare și Protecția Consumatorilor la <a className={s.linking} href="tel:+37322515151">+373 22 51 51 51</a> sau prin intermediul site-ului <a className={s.linking} href="https://consumator.gov.md/ro/contacte" referrerPolicy="no-referrer">consumator.gov.md</a>.
+      </p>
+      <p className={s.text}>
+        Pentru detalii despre folosirea datelor personale, consultați <Link className={s.linking} to={PRIVACY_URL}>Politica de confidențialitate</Link>.
+      </p>
+    </>
   );
 }

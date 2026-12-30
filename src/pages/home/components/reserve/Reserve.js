@@ -35,7 +35,7 @@ export default function Reserve() {
       <article className={s.reserve} data-aos="fade-up" smooth="true">
         <div className={s.container}>
           <div className={s.reserve__inner}>
-            <div className={s.reserve__form}>
+            {false && ( <div className={s.reserve__form}>
               <h3 className={s.reserve__title}>Rezervă acum</h3>
               <form
                 action="https://formsubmit.co/corporate@ready.partners"
@@ -85,7 +85,7 @@ export default function Reserve() {
                   </NavLink>
                 </label>
               </div>
-            </div>
+            </div>)}
             <div className={s.reserve__location}>
               {/* <h2 className={s.reserve__title}>Rezervă un spațiu</h2> */}
               {/* <p className={s.reserve__description}>

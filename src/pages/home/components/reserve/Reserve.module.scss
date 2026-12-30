@@ -215,3 +215,19 @@
     font-size: 0px;
   }
 }
+/* Centrare contacte cand formularul este ascuns */
+
+.reserve:has(.reserve__location:only-child) {
+  margin-block: clamp(24px, 4vw, 40px);
+}
+
+.reserve__inner > .reserve__location:only-child {
+  @include make-col(12);
+  margin-top: 0;
+  margin-bottom: 0;
+  text-align: center;
+
+    .reserve__address_phone {
+    margin-bottom: 0;
+  }
+}

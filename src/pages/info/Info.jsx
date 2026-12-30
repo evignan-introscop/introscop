@@ -46,7 +46,7 @@ export default function Requisites() {
               <div className={s.documents__item_wrap}>
                 <img src={document} alt="document-icon" />
                 <p className={s.documents__name}>
-                  Actele de constituire ale „INSTROSCOP” S.A.
+                  Actele de constituire ale „INTROSCOP” S.A.
                 </p>
               </div>
             </a>
@@ -197,7 +197,7 @@ export default function Requisites() {
 
 
              <a
-              href="https://introscop.md/uploads/docs/Nota explicativa la situatia financiara 2025.pdf"
+              href="https://introscop.md/uploads/docs/Nota explicativa la Situatia Financiara 2025.pdf"
               download
               target="_blank"
               rel="noreferrer"
@@ -207,7 +207,7 @@ export default function Requisites() {
               <div className={s.documents__item_wrap}>
                 <img src={document} alt="document-icon" />
                 <p className={s.documents__name}>
-                Nota explicativa 2025
+                Nota explicativă 2025
                 </p>
               </div>
             </a>
@@ -255,7 +255,7 @@ export default function Requisites() {
               <div className={s.documents__item_wrap}>
                 <img src={document} alt="document-icon" />
                 <p className={s.documents__name}>
-                Situatiile financiare 2025
+                Situațiile financiare 2025
                 </p>
               </div>
             </a>
@@ -266,36 +266,36 @@ export default function Requisites() {
 
       <article className={s.news}>
         <div className={s.news__container}>
-          <h4 className={s.news__title}>Noutați</h4>
+          <h4 className={s.news__title}>Noutăți</h4>
           <p className={s.news__item}>
             <a
-              href="http://introscop.md/uploads/2016/07/Prospectul.pdf"
+              href="https://introscop.md/uploads/2016/07/Prospectul.pdf"
               download
               target="_blank"
               rel="noreferrer"
             >
-              Prospectul Ofertei Publice de preluare a actiunilor INTROSCOP SA
+              Prospectul Ofertei Publice de preluare a acțiunilor INTROSCOP SA
             </a>
           </p>
           <p className={s.news__item}>
             <a
-              href="http://introscop.md/uploads/2016/08/Aviz-Meridian-Invest-2853-SRL-privind-rezultate-Oferta-de-preluare-benevola.pdf"
+              href="https://introscop.md/uploads/2016/08/Aviz-Meridian-Invest-2853-SRL-privind-rezultate-Oferta-de-preluare-benevola.pdf"
               download
               target="_blank"
               rel="noreferrer"
             >
               Aviz Meridian Invest 2853 SRL privind rezultate Oferta de preluare
-              benevola
+              benevolă
             </a>
           </p>
           <p className={s.news__item}>
             <a
-              href="http://introscop.md/uploads/2016/09/Cerere.pdf"
+              href="https://introscop.md/uploads/2016/09/Cerere.pdf"
               download
               target="_blank"
               rel="noreferrer"
             >
-              Cerere de retragere obligatorie a actionarilor INTROSCOP SA
+              Cerere de retragere obligatorie a acționarilor INTROSCOP SA
             </a>
           </p>
         </div>
